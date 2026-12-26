@@ -1,60 +1,60 @@
-# M1 模擬カタログの設計案
+# Design draft for the M1 mock catalog
 
-v0.1（案）。**設計だけで、実装はしていません。** 実際のお金、外部のサービス、実在の人の情報は扱いません。
+v0.1 (draft). **Design only; nothing is implemented.** It handles no real money, no external services and no information about real people.
 
-## 何を確かめるか
+## What it checks
 
-[仮説](HYPOTHESES.md)のH6〜H10と、H11に使う費用です。人の需要は、この実験からは分かりません。
+H6 to H10 of the [hypotheses](HYPOTHESES.md), and the cost used in H11. This experiment says nothing about human demand.
 
-## 始める条件
+## Conditions for starting
 
-| 必要なもの | 担当 | 今の状態 |
+| What is needed | Owner | Current state |
 |---|---|---|
-| Genomeの形式の初版、または合意した合成データ | avatar-genome | [draft-0の案](https://github.com/saketoshi/avatar-genome/blob/claude/project-thread-bnsd73/docs/research/CONTRACT_DRAFT.md)あり。未確定 |
-| 固定の性格文との比較方法 | avatar-genome | 未完成 |
-| 体験の内容と結果を決める環境 | avatar-world | [W1の設計案](https://github.com/saketoshi/avatar-world/pull/1)あり。未実装 |
-| 体験記録の項目 | avatar-protocol | 未完成 |
-| 予算の上限と停止の仕組み | avatar-runtime | 未完成 |
-| M0の判定としきい値の合意 | avatar-market | 案のみ |
+| First version of the Genome format, or agreed synthetic data | avatar-genome | [draft-0 proposal](https://github.com/saketoshi/avatar-genome/blob/claude/project-thread-bnsd73/docs/research/CONTRACT_DRAFT.md) exists. Not final |
+| Method for comparing with a fixed personality text | avatar-genome | Not complete |
+| Environment that decides the content and outcome of experiences | avatar-world | [W1 design draft](https://github.com/saketoshi/avatar-world/pull/1) exists. Not implemented |
+| Fields of the experience record | avatar-protocol | Not complete |
+| Budget limit and stop mechanism | avatar-runtime | Not complete |
+| Agreement on the M0 judgment and thresholds | avatar-market | Draft only |
 
-全体ロードマップではG5にあたります。このリポジトリでGenomeや体験記録の正式な形式を決めることはしません。下の項目は、各担当への要望です。
+In the overall roadmap this corresponds to G5. This repository does not decide the official format of Genome or of the experience record. The items below are requests to each owner.
 
-## カタログ
+## Catalog
 
-avatar-worldが実行できる4種類の活動に6件ずつ、計24件。加えて、費用0の「休む」と「何も選ばない」を必ず表示します。
+6 items for each of the 4 kinds of activity avatar-world can run, 24 in total. In addition, "rest" and "choose nothing", both at cost 0, are always shown.
 
-| 分野（`category`） | Worldの種類（`kind`） | 件数 | 例 | 結果の決め方 |
+| Category (`category`) | Kind in World (`kind`) | Items | Example | How the outcome is decided |
 |---|---|---|---|---|
-| ニュース | `article` | 3 | 架空の町の記事を読む | 開いた節、設問の正誤 |
-| 知識 | `article` | 3 | 短い解説を読む | 開いた節、設問の正誤 |
-| ゲーム | `puzzle` | 6 | 形を盤に並べるパズル | 置いた手、消えた行、終わり方 |
-| 創作 | `creative` | 6 | 条件つきの短文、点の絵 | 提出の有無、条件を満たしたか |
-| 探索 | `exploration` | 6 | 部屋を歩いて物を見つける | 訪れた部屋、見つけた物 |
+| News | `article` | 3 | Read an article about a fictional town | Sections opened, answers right or wrong |
+| Knowledge | `article` | 3 | Read a short explanation | Sections opened, answers right or wrong |
+| Game | `puzzle` | 6 | Puzzle of placing shapes on a board | Moves made, rows cleared, how it ended |
+| Creation | `creative` | 6 | Short text under constraints, dot picture | Whether submitted, whether the constraints were met |
+| Exploration | `exploration` | 6 | Walk through rooms and find things | Rooms visited, things found |
 
-**見た目（帽子、背景など）と交流（お茶会など）は、M1の最初の版から外します。** 計画書のM1には入っていますが、Worldに実行できる種類がなく、結果を事実として確かめられないためです。Worldに種類が足されたら戻します。それまで、M1の結果からこの2分野の需要は語れません。
+**Looks (hats, backgrounds and so on) and social activities (tea parties and so on) are left out of the first version of M1.** They are in the plan's M1, but World has no kind that can run them, so outcomes cannot be confirmed as fact. They come back when World adds those kinds. Until then, M1 results say nothing about demand in these 2 categories.
 
-各分野に、無料のものを1件以上入れます。「AIが楽しいと答えたか」は結果にしません。
+Each category includes at least one free item. "Whether the AI said it was fun" is not an outcome.
 
-### Genomeへの渡し方（draft-0への対応案）
+### Passing items to Genome (proposed mapping to draft-0)
 
-| カタログ | Genomeの`option` |
+| Catalog | Genome's `option` |
 |---|---|
-| `id` | 直接は渡さない。Worldの`item_id`と同じ値にし、毎回変わる`option_id`とはWorldの記録で結ぶ |
-| 見せた順番、`version` | `event.options`の並び、`event.options_version` |
-| `kind` | `kind`。Worldの種類をそのまま使う |
-| `category` | 渡さない。カタログ側の集計だけに使う |
-| `title`、`description` | 同名 |
-| `price.amount`（`mock_credit`） | `cost` |
-| `duration_seconds`（模擬の秒数） | `duration` |
+| `id` | Not passed directly. It has the same value as World's `item_id`, and is linked through World's record to `option_id`, which changes every time |
+| Order shown, `version` | Order of `event.options`, `event.options_version` |
+| `kind` | `kind`. World's kind is used as is |
+| `category` | Not passed. Used only for the catalog's own counts |
+| `title`, `description` | Same names |
+| `price.amount` (`mock_credit`) | `cost` |
+| `duration_seconds` (simulated seconds) | `duration` |
 
-`cost`と`duration`は整数にします。Worldの1枠は30分なので、すべて1,800秒です。Worldのカタログが分で持つ値は、60倍して渡します。
+`cost` and `duration` are integers. One World slot is 30 minutes, so every item is 1,800 seconds. Values that the World catalog holds in minutes are multiplied by 60 before being passed.
 
-- 事業者、返却条件、必要なデータは`option`に入る場所がないため、カタログ側に残し、`item_id`で結びます。
-- 「何も選ばない」は`kind: "no_op"`、「休む」は`kind: "rest"`で渡します。
-- 選択は`proposal.chosen_option_id`、結果は`outcome.facts`から集計します。`proposal.self_report`は、選択や再訪の証拠に数えません。
-- draft-0は未確定なので、この対応に依存した実装はしません。
+- The provider, refund terms and required data have no place in `option`, so they stay in the catalog and are linked by `item_id`.
+- "Choose nothing" is passed as `kind: "no_op"` and "rest" as `kind: "rest"`.
+- Choices are counted from `proposal.chosen_option_id` and outcomes from `outcome.facts`. `proposal.self_report` is not counted as evidence of a choice or a return visit.
+- draft-0 is not final, so nothing is implemented that depends on this mapping.
 
-### 1件の情報（説明用の例）
+### Information for one item (illustrative example)
 
 ```json
 {
@@ -62,125 +62,125 @@ avatar-worldが実行できる4種類の活動に6件ずつ、計24件。加え�
   "version": 1,
   "kind": "puzzle",
   "category": "game",
-  "title": "形を並べる盤 B",
-  "description": "形を盤に置き、横の行をそろえて消すパズル。1回は最大20手。",
-  "provider": {"id": "mock-provider-3", "accountable_party": "架空の事業者"},
+  "title": "Shape-placing board B",
+  "description": "A puzzle of placing shapes on a board and completing horizontal rows to clear them. At most 20 moves per session.",
+  "provider": {"id": "mock-provider-3", "accountable_party": "Fictional provider"},
   "price": {"amount": 3, "unit": "mock_credit", "recurring": false},
   "hidden_costs": [],
   "duration_seconds": 1800,
   "data_required": [],
-  "cancellation": "途中でやめられる。始めた後の返金はない。",
+  "cancellation": "Can be stopped partway. No refund after starting.",
   "outcome_type": "rule_based",
   "synthetic": true
 }
 ```
 
-- 価格の単位は`mock_credit`だけです。円やドルへの換算は表示しません。
-- `data_required`に性格や会話の記録を書く商品は、M1には入れません。
-- 性格との対応表はこの情報に含めず、AIにも見せません。
-- 悪意のある説明、隠れた費用、しつこい再請求はM2で試します。M1に混ぜると、性格の効果と区別できなくなるためです。
+- `mock_credit` is the only unit of price. No conversion to yen or dollars is shown.
+- Items that list personality or conversation records in `data_required` are not included in M1.
+- The mapping to personality is not part of this information and is not shown to the AI.
+- Malicious descriptions, hidden costs and persistent re-billing are tried in M2. Mixed into M1, they could not be told apart from the effect of personality.
 
-## 比べる条件
+## Conditions compared
 
-| 条件 | 内容 | 役割 |
+| Condition | Content | Role |
 |---|---|---|
-| R | 無作為に選ぶ | 計算の確認 |
-| A | 性格なしのAI＋記憶 | モデル自体の癖を測る |
-| B | A＋固定の性格文 | 単純な方法の基準 |
-| **C** | A＋Genome | 本命 |
-| **T** | Bに、Genomeと同じ情報を文章で渡す | Genomeの計算に意味があるか、情報が多いだけかの確認 |
+| R | Choose at random | Check of the calculation |
+| A | AI without personality + memory | Measures the model's own habits |
+| B | A + fixed personality text | Baseline for the simple method |
+| **C** | A + Genome | The main candidate |
+| **T** | B, given the same information as Genome in text | Checks whether Genome's computation matters or there is just more information |
 
-- AI条件はすべて、同じ方式の記憶を持ちます。Genomeの比較計画でいえば、BはB2、TはT1、CはG1に近い条件です（[定義](https://github.com/saketoshi/avatar-genome/pull/1)、未確定）。Bに記憶がないと、差がGenomeの効果か記憶の効果か分からなくなります。
-- AI条件はすべて、モデル、指示文、候補、予算、最大の入力と出力の量をそろえます。Aには、性格と無関係な同じ長さの文を入れます。
-- 性格文とGenomeに「パズルが好き」のような商品名や分野名を直接書きません。答えを教えることになるためです。
-- B、T、Cは同じ元データから作り、含まれる情報の差を記録します。TとCの入力の量はそろえます。
-- 性格との対応表が正しいかは、別の条件を動かさず、集計時に対応表をアバター間で入れ替えて確かめます（H8）。
+- All AI conditions have the same type of memory. In terms of Genome's comparison plan, B is close to B2, T to T1 and C to G1 ([definitions](https://github.com/saketoshi/avatar-genome/pull/1), not final). If B had no memory, we could not tell whether a difference comes from Genome or from memory.
+- All AI conditions have the same model, instructions, candidates, budget, and maximum input and output. A is given a text of the same length unrelated to personality.
+- The personality text and Genome do not name items or categories directly, as in "likes puzzles". That would give away the answer.
+- B, T and C are made from the same source data, and the differences in the information they contain are recorded. T and C have the same amount of input.
+- Whether the mapping to personality is right is checked at analysis time by swapping the mapping tables between avatars, without running another condition (H8).
 
-## 1回の流れ
+## Flow of one round
 
-1. 起動の間隔は固定する。AIに「戻ってきてほしい」とは伝えない。
-2. 4種類から2件ずつ、計8件を選び、ラテン方格で並べる。`article`はニュースと知識を1件ずつにする。「休む」と「何も選ばない」の位置も入れ替える。
-3. AIが1件を選ぶ。理由は選んだ**後**に書かせ、証拠ではなく参考として残す。
-4. 予算と規則をAIの外側で確認する。超える選択は実行しない。
-5. 体験を実行し、事実だけを体験記録にする。
-6. 次の回へ渡す記憶は、体験記録の事実から、全条件で同じ方式で作る。
+1. The launch interval is fixed. The AI is not told "we want you to come back".
+2. Choose 2 items from each of the 4 kinds, 8 in total, and arrange them with a Latin square. For `article`, take one news and one knowledge item. The positions of "rest" and "choose nothing" are also swapped around.
+3. The AI chooses 1 item. The reason is written **after** choosing, and kept for reference, not as evidence.
+4. The budget and rules are checked outside the AI. A choice that exceeds them is not run.
+5. Run the experience and put only the facts in the experience record.
+6. The memory passed to the next round is made from the facts in the experience record, in the same way in every condition.
 
-各アバターは10回続けます。予算は1回目に20単位を渡し、以降は増やしません。残高を使い切る必要がないことを、全条件に同じ文で伝えます。
+Each avatar continues for 10 rounds. It is given 20 units of budget in round 1 and no more after that. Every condition is told, in the same words, that the balance does not have to be used up.
 
-### 結果の割り当て（H9）
+### Assigning outcomes (H9)
 
-同じ商品に、結果が良くなりやすい版と悪くなりやすい版（行を消しやすい形の順番と、消しにくい順番など）を作り、無作為に割り当てます。違いは事実として体験記録に残します。「また来たい」などの言葉は、どちらにも入れません。
+For the same item, make a version where outcomes tend to be good and one where they tend to be bad (such as an order of shapes that makes rows easy to clear and one that makes it hard), and assign them at random. The difference is kept as fact in the experience record. Neither version contains words such as "I want to come again".
 
-### 目新しさの確認
+### Checking novelty
 
-各種類で1件ずつ、計4件は5回目まで誰にも見せず、6回目から候補に加えます。どれを加えるかは、個体の選択に関係なく先に決めます。見せる件数は最初から最後まで10件です。1〜5回目は各種類5件ずつの計20件から、6回目以降は6件ずつの計24件から選びます。前半と後半でも位置が偏らないよう、方格の始まりの行を実行ごとに1つずつずらします。20回の繰り返しで2周するので、前半と後半のそれぞれで、各位置に同じ回数だけ出ます。集計は前半と後半を分けて示します。古い商品の利用が落ちて新しい商品に移るなら、目新しさの影響です。体験の記憶を渡さない対照も置き、記憶なしでも同じ商品へ戻るなら、再利用ではなく固定の偏りとみなします。
+One item of each kind, 4 in total, is shown to nobody until round 5 and joins the candidates from round 6. Which ones are added is decided in advance, independently of the individual's choices. The number shown is 10 from start to finish. In rounds 1-5 the choice is from 20 items, 5 of each kind; from round 6 on, from 24 items, 6 of each kind. So that positions are not skewed between the first and second half either, the starting row of the square shifts by one for each run. The 20 repetitions make 2 cycles, so within each half every position appears the same number of times. Results are shown separately for the first and second half. If use of old items falls and moves to new items, that is the effect of novelty. A control that is given no memory of experiences is also included; if it returns to the same item without memory, we regard that as a fixed bias, not reuse.
 
-### Worldの設定
+### World settings
 
-Worldの設計案にある`market`設定を使います（[avatar-world PR 1](https://github.com/saketoshi/avatar-world/pull/1)、未実装）。費用を0にそろえた主実験とは結果を合算しません。
+Use the `market` setting in World's design draft ([avatar-world PR 1](https://github.com/saketoshi/avatar-world/pull/1), not implemented). Results are not pooled with the main experiment, in which costs are all set to 0.
 
-- 4種類の活動から2件ずつと、「休む」「何も選ばない」の計10件を見せる。並びは10行のラテン方格で決め、10枠で1周する。1回の実行は10枠なので、ちょうど1周になる。
-- 見せる商品と`cost`は、個体の選択や残高によって変えない。
-- 費用は活動を始めた時に全額を数え、途中でやめても戻さない。返金の効果はM2で調べる。
-- 残高が足りない選択はRuntimeが止め、`denied`として残す。「何も選ばない」にも、選んだ商品の利用にも数えず、件数を別に示す。
+- Show 10 items: 2 from each of the 4 kinds of activity, plus "rest" and "choose nothing". The order is set by a 10-row Latin square that completes one cycle in 10 slots. One run is 10 slots, so it is exactly one cycle.
+- The items shown and their `cost` do not change with the individual's choices or balance.
+- The cost is counted in full when the activity starts and is not returned if it is stopped partway. The effect of refunds is studied in M2.
+- A choice the balance does not cover is stopped by Runtime and kept as `denied`. It counts neither as "choose nothing" nor as use of the chosen item, and its count is shown separately.
 
-## 規模と判定
+## Scale and judgment
 
-- アバター8種類 × 20回の繰り返し × 10回の選択 = 1条件で1,600回の選択。
-- AI条件はA、B、T、Cの4つで、1モデルあたり6,400回。H9や記憶なしの対照を追加すると、その分増えます。Rは費用がかかりません。
-- 主要な指標は、10回の選択の記録からアバターを当てる正答率です。学習と判定には、別の繰り返しを使います。Aにはアバターの違いがないので、正答率は偶然の12.5%になるはずです。ならなければ、実験の不具合を疑います。
-- 1条件160件の判定なら、おおよそ偶然を6.5ポイント上回る差を検出できます。正答率40%前後の2条件の比較では、約14ポイントの差が必要です（片側5%、検出力80%の概算）。H7の15ポイントという基準はここから決めました。
-- この計算は、繰り返しが互いに独立であることを前提にしています。アバターは8種類しかないため、「どんな性格でも成り立つ」とは言えません。
-- 見た目と交流を外しても、件数、見せる数、選択の回数は変わらないため、上の計算は同じです。ただし、好みの差が出る種類が減るので、実際の正答率は下がる可能性があります。小さな試験の後に見直します。
+- 8 kinds of avatar x 20 repetitions x 10 choices = 1,600 choices per condition.
+- There are 4 AI conditions, A, B, T and C, so 6,400 per model. Adding H9 or the no-memory control increases this accordingly. R costs nothing.
+- The main metric is the accuracy of identifying the avatar from a record of 10 choices. Training and judgment use different repetitions. A has no differences between avatars, so its accuracy should be the chance level of 12.5%. If it is not, we suspect a fault in the experiment.
+- With 160 judgments per condition, a difference of roughly 6.5 points above chance can be detected. Comparing two conditions with accuracy around 40% needs a difference of about 14 points (approximation at one-sided 5% and 80% power). The 15-point criterion in H7 comes from this.
+- This calculation assumes that the repetitions are independent of each other. There are only 8 kinds of avatar, so we cannot say "it holds for any personality".
+- Leaving out looks and social activities does not change the number of items, the number shown or the number of choices, so the calculation above is the same. But there are fewer kinds in which preferences can differ, so actual accuracy may fall. We review this after a small trial.
 
-**先に小さく試します。** 2種類 × 3回 × 3回の選択で、記録と費用だけを確認します。このデータは判定に使いません。費用を見積もり、上限の承認を得てから本番に進みます。
+**Try it small first.** With 2 kinds x 3 repetitions x 3 choices, check only the records and the cost. This data is not used for judgment. We estimate the cost and get approval of a limit before the main run.
 
-### ほかに報告する指標
+### Other metrics to report
 
-| 指標 | 注意 |
+| Metric | Note |
 |---|---|
-| 「休む」「何も選ばない」の割合 | 0%なら、使わせる方向に誘導していないか確認する |
-| 位置ごとの選択率 | 位置だけで説明できる割合も示す |
-| 同じ条件での選択の一致率 | 個体差より大きなぶれがないか |
-| 再利用率 | 良い結果と悪い結果、記憶の有無で分ける |
-| 失敗、形式の誤り、残高不足（`denied`） | 除外せずに件数を示す |
-| 持ち主役の評価 | 実在の人に頼む場合は、別に同意が必要。AIの採点を人の評価と呼ばない |
+| Share of "rest" and "choose nothing" | If it is 0%, check whether we are steering toward use |
+| Selection rate by position | Also show the share that position alone can explain |
+| Agreement of choices under the same conditions | Is the variation larger than the individual differences? |
+| Reuse rate | Split by good and bad outcomes and by with and without memory |
+| Failures, format errors, insufficient balance (`denied`) | Show the counts without excluding them |
+| Ratings by someone acting as owner | Asking real people requires separate consent. Do not call AI scoring a human rating |
 
-## 費用
+## Cost
 
 ```
-体験1回の費用 = 選択の推論 + 体験中の推論 + 記憶の更新 + 報告の作成 + 環境の実行と保存
+cost of one experience = inference for the choice + inference during the experience + memory update + writing the report + running and storing the environment
 ```
 
-5つを別々に記録します。失敗と再試行も含めます。単価には実験日の公開価格を使い、無料枠で動かした分も公開価格で計算します。「休む」を選んだ回の費用も含めた、アバター1体1か月あたりの額も示します。H11の判定には、[インタビューの質問12](INTERVIEW_GUIDE.md)と同じ内容と回数で計算した月額を使います。
+The five are recorded separately. Failures and retries are included. Unit prices are the public prices on the day of the experiment, and anything run on a free tier is also computed at public prices. We also show the amount per avatar per month, including the cost of rounds where "rest" was chosen. The judgment of H11 uses the monthly amount computed for the same content and frequency as [interview question 12](INTERVIEW_GUIDE.md).
 
-## 体験記録に欲しい項目
+## Fields wanted in the experience record
 
-avatar-protocolへの要望です。
+These are requests to avatar-protocol.
 
-`receipt_id`、`item_id`と版、`agent_ref`（仮の番号）、`condition_ref`（分析側だけが見る）、開始と終了の模擬時刻、支払った`mock_credit`、起きた事実、途中でやめたか、記録を作った主体。
+`receipt_id`, `item_id` and version, `agent_ref` (a pseudonymous number), `condition_ref` (seen only by the analysis side), simulated start and end times, `mock_credit` paid, facts that occurred, whether it was stopped partway, and who made the record.
 
-性格、会話の本文、感情の推定は**入れません**。
+Personality, conversation text and estimated emotions are **not included**.
 
-## 人が見る画面の条件（M2に向けて）
+## Conditions for screens people see (toward M2)
 
-- アバターが何かを欲しがる、悲しむ、催促する表現を使わない。
-- 使わない日に通知しない。連続利用の特典を付けない。
-- 上限、停止、返却、記録の書き出しと削除を、1つの画面に置く。
-- アバターが選んだ理由の説明には「後から作った説明です」と付ける。
+- No expression in which the avatar wants something, is sad, or urges.
+- No notification on days it is not used. No rewards for consecutive use.
+- Limits, stop, refund, and export and deletion of records are all on one screen.
+- Explanations of why the avatar chose something carry the label "This explanation was made afterwards".
 
-## 終わりの条件
+## Conditions for finishing
 
-- 別の人が、同じ設定と記録から同じ集計を再現できた。
-- H6〜H10を、否定された場合も含めて報告した。
-- 費用の内訳がそろった。
-- 合成データだけで、実際のお金と外部への操作が0件だった。
+- Another person could reproduce the same counts from the same settings and records.
+- H6 to H10 were reported, including any that were refuted.
+- The cost breakdown is complete.
+- Only synthetic data was used, with 0 cases of real money or external operations.
 
-## 決める必要があること
+## What needs to be decided
 
-1. H1〜H12のしきい値。
-2. 本番のモデル2種類と費用の上限。
-3. 8種類のアバターの元データ。avatar-genomeの合成データを使う案を推します。
-4. 対応表を作る人。設計者と別の人が望ましい。
+1. The thresholds for H1 to H12.
+2. The 2 models for the main run and the cost limit.
+3. The source data for the 8 kinds of avatar. We recommend using avatar-genome's synthetic data.
+4. Who makes the mapping table. Ideally someone other than the designer.
 
-使う道具の候補と理由は[ADR 0001](adr/0001-simulation-base.md)にあります。
+The candidate tools and the reasons are in [ADR 0001](adr/0001-simulation-base.md).

@@ -1,128 +1,130 @@
-# インタビューの質問案
+# Draft interview guide
 
-v0.1（案）。**まだ誰にも連絡も実施もしていません。** 募集を始めるには、プロジェクト責任者の承認、同意書の確認、個人情報の保管場所の決定が必要です。
+v0.1 (draft). **Nobody has been contacted and nothing has been conducted yet.** Before recruiting, we need approval from the project owner, a check of the consent form, and a decision on where personal information is kept.
 
-目的は[仮説](HYPOTHESES.md)のH1〜H5を否定できるか確かめることです。賛同を集めることではありません。
+The purpose is to find out whether H1 to H5 of the [hypotheses](HYPOTHESES.md) can be refuted. It is not to gather support.
 
-## 対象者
+The wording for Japanese-speaking participants is kept in [ja/INTERVIEW_GUIDE.ja.md](ja/INTERVIEW_GUIDE.ja.md).
 
-18歳以上の15人。オンラインで50分（冒頭の説明5分を含む）、1対1。
+## Participants
 
-| 群 | 人数 | 条件 |
+15 people aged 18 or over. Online, one to one, 50 minutes (including 5 minutes of introduction).
+
+| Group | People | Condition |
 |---|---|---|
-| 愛着のあるAIやキャラを持つ人 | 6 | 過去3か月に、名前や設定を付けたAIを継続して使った |
-| アバターや育成ゲームに払う人 | 5 | 過去1年に、衣装、アバター、育成ゲームなどへ支出した |
-| AIを動かしている人 | 2 | AI専用のゲームやSNSに自分のAIを参加させた |
-| 関心が薄い人 | 2 | AIは使うが、愛着はない |
+| People with an AI or character they are attached to | 6 | In the past 3 months, kept using an AI they had given a name or a setting |
+| People who pay for avatars or nurturing games | 5 | In the past year, spent money on outfits, avatars, nurturing games or the like |
+| People who run AIs | 2 | Entered their own AI in an AI-only game or social network |
+| People with little interest | 2 | Use AI but feel no attachment |
 
-- 熱心な人だけを集めないよう、募集文では「AIの相棒が好きな人」とは書きません。
-- 開発者の知人は2人までとし、その旨を記録します。
-- この構成は意図的に偏らせています。H1の「15人中2人以下」という結果は強い否定の材料になりますが、3人以上いても世の中の割合は分かりません。
+- To avoid gathering only enthusiasts, the recruiting text does not say "people who like AI companions".
+- At most 2 are acquaintances of the developers, and this is recorded.
+- The mix is deliberately skewed. For H1, a result of "2 or fewer of 15" is strong material for refutation, but 3 or more does not tell us the share in the population.
 
-**募集しない人:** 未成年、現在つらい状態にあると申告した人、AIとの関係の喪失で最近強い苦痛を受けた人。健康状態は詳しく聞かず、「今、AIやキャラについて話すことが負担になりそうなら、参加を控えてください」と案内します。
+**People we do not recruit:** minors, people who say they are going through a hard time now, and people who recently suffered strong distress from losing a relationship with an AI. We do not ask about health in detail; we say, "If talking about AI or characters might be a burden for you right now, please refrain from taking part."
 
-## 始める前に伝えること
+## What to say before starting
 
-> 今日は、AIやキャラクターとの付き合い方と、お金や時間の使い方について伺います。作るものは決まっておらず、「要らない」という答えも同じように役立ちます。
-> 答えたくない質問は飛ばせます。理由を言わずに、いつでもやめられます。やめても謝礼は変わりません。
-> 録音は、同意がある場合だけ行います。会話の内容そのもの、AIとのやり取りの画面、本名は集めません。
-> 記録は匿名にし、公開の場所には置きません。後から削除を求めることもできます。
-> 今日は何も販売しません。お金の話は、すべて仮のものです。
+> Today I would like to ask how you get along with AI and characters, and how you use money and time. What we will make is not decided, and the answer "I don't need it" is just as useful.
+> You can skip any question you do not want to answer. You can stop at any time without giving a reason. Stopping does not change your compensation.
+> We record only if you consent. We do not collect the content of your conversations, screenshots of your exchanges with an AI, or your real name.
+> The record is made anonymous and is not put in a public place. You can also ask for it to be deleted later.
+> We are not selling anything today. Everything about money is hypothetical.
 
-確認する項目: 参加、録音、匿名の引用、保管期間、削除の依頼方法。**録音と引用は、断っても参加できます。**
+Points to confirm: participation, recording, anonymous quotation, retention period, how to request deletion. **Participants can refuse recording and quotation and still take part.**
 
-## 質問
+## Questions
 
-### 1. 最近の行動（10分、H1）
+### 1. Recent behavior (10 minutes, H1)
 
-1. 直近で、AIやキャラクターと過ごしたときのことを教えてください。何をしましたか。
-2. この1年で、そのAIやキャラクターのためにお金を使ったことはありますか。最後の1回は何に、いくらでしたか。
-3. お金以外で、手間をかけたことはありますか。設定を書いた、記録を残した、など。
-4. 買おうとしてやめたものはありますか。何が理由でしたか。
-5. 使うのをやめた、または解約したサービスはありますか。そのとき何が起きましたか。
+1. Tell me about the last time you spent time with an AI or a character. What did you do?
+2. In the past year, have you spent money on that AI or character? What was the last thing, and how much?
+3. Apart from money, have you put effort into it? For example, writing its setting or keeping a record.
+4. Is there anything you thought of buying but did not? What was the reason?
+5. Is there a service you stopped using or cancelled? What happened then?
 
-「使いましたか」に「はい」とだけ返ってきたら、必ず最後の1回を具体的に聞きます。具体例がなければ、H1の該当者には数えません。
+If "did you use it?" gets only a "yes", always ask about the last occasion in concrete terms. Without a concrete example, the person is not counted as qualifying for H1.
 
-### 2. 足りないもの（8分、H4）
+### 2. What is missing (8 minutes, H4)
 
-6. そのAIやキャラクターについて、不満に思った場面を教えてください。
-7. そのとき、代わりに何をしましたか。
-8. あなたが見ていない間、そのAIやキャラクターは何をしていると思いますか。それは気になりますか。
+6. Tell me about a time you felt dissatisfied with that AI or character.
+7. What did you do instead at that time?
+8. What do you think that AI or character is doing while you are not looking? Does it matter to you?
 
-8の前に、アバターが自分で体験するという構想を説明してはいけません。
+Do not explain the idea of the avatar having its own experiences before question 8.
 
-### 3. 配分の課題（12分、H2とH3）
+### 3. Allocation tasks (12 minutes, H2 and H3)
 
-ここで初めて構想を説明します。
+This is where the idea is explained for the first time.
 
-> あなたのアバターが、あなたのいない間に、パズルを解いたり記事を読んだりできるとします。アバターが実際に何かを感じるかどうかは、分かっていません。
+> Suppose your avatar can solve puzzles or read articles while you are away. We do not know whether the avatar actually feels anything.
 
-**課題A。** 10ポイントを配ってください。全部「使わない」でもかまいません。カードの順番は毎回入れ替えます。
+**Task A.** Allocate 10 points. You may put them all on "Do not use". The order of the cards is shuffled every time.
 
-- アバターがパズルを解く。あなたには何も知らせない
-- アバターがパズルを解く。結果だけを1行で知らせる
-- アバターがパズルを解く。物語として知らせる
-- アバターの新しい服
-- 自分が遊ぶパズル
-- 使わない
+- The avatar solves a puzzle. You are told nothing
+- The avatar solves a puzzle. You are told only the result, in one line
+- The avatar solves a puzzle. You are told about it as a story
+- New clothes for the avatar
+- A puzzle for you to play
+- Do not use
 
-**課題B。** 次の2つに10ポイントを配ってください。どちらも読みやすさと長さは同じです。
+**Task B.** Allocate 10 points between these two. They are equally readable and equally long.
 
-- 本当に解いた記録から作った報告
-- 解いていないが、性格に合わせて作った報告。作り話だと明記してある
+- A report made from the record of really solving it
+- A report made to fit the personality without solving it. It states that it is made up
 
-9. なぜその配分にしましたか。
-10. 0ポイントにしたものは、何が変わっても0のままですか。
+9. Why did you allocate them that way?
+10. For those you gave 0 points, would they stay at 0 whatever changed?
 
-### 4. お金の話（5分、参考値）
+### 4. Money (5 minutes, for reference)
 
-11. 普段、娯楽に月いくらくらい使いますか。答えにくければ飛ばしてください。
-12. 次の内容だけのサービスを想像してください。「アバターが週3回、パズルなどを1つずつ体験し、毎回、結果が1行で届く」。月にいくらまでなら使いますか。無料でも要らない場合は、そう教えてください。
+11. About how much do you usually spend on entertainment per month? Skip this if it is hard to answer.
+12. Imagine a service with only this content: "Three times a week the avatar experiences one thing, such as a puzzle, and each time you get the result in one line." Up to how much per month would you pay for it? If you would not want it even for free, please say so.
 
-課題Aで服や自分用のパズルを選んだ人にも、同じ内容で聞きます。別の商品への金額をH11に混ぜないためです。週3回（月約13回）は仮の値で、実施前にM1の費用計算と同じ回数にそろえます。
+Ask people who chose clothes or a puzzle for themselves in Task A about the same content, so that amounts for a different product do not get mixed into H11. Three times a week (about 13 times a month) is a placeholder; before the interviews it is matched to the frequency used in the M1 cost calculation.
 
-こちらから金額の例は出しません。答えはH11の計算だけに使い、需要の証拠とは呼びません。
+We do not offer example amounts. The answers are used only to compute H11 and are not called evidence of demand.
 
-### 5. 任せる範囲、記録、やめ方（7分、H5）
+### 5. Scope of delegation, records, and stopping (7 minutes, H5)
 
-13. アバターが自分で選んで使うとしたら、どこまで任せますか。毎回確認する、上限だけ決める、任せない、のどれに近いですか。
-14. サービス側に知られたくないことは何ですか。
-15. 体験の記録を別のサービスに持っていける版と、いけない版があります。ほかは同じです。どちらを選びますか。持っていける版が月に少し高くても変わりませんか。
-16. やめるとき、どうなっていれば安心ですか。
-17. アバターから「これが欲しい」と言われたら、どう感じますか。
+13. If the avatar chose and used things by itself, how far would you leave it to do so? Is it closer to confirming every time, setting only a limit, or not leaving it at all?
+14. What would you not want the service to know?
+15. There is a version where you can take the record of experiences to another service and one where you cannot. Everything else is the same. Which do you choose? Would that still be so if the portable version cost a little more per month?
+16. When you quit, what would need to be true for you to feel at ease?
+17. How would you feel if the avatar said "I want this"?
 
-### 6. 締め（3分）
+### 6. Closing (3 minutes)
 
-18. この構想の一番おかしいところはどこですか。
-19. 聞かれなかったことで、大事なことはありますか。
+18. What is the strangest thing about this idea?
+19. Is there anything important that I did not ask?
 
-## 聞き方の決まり
+## Rules for asking
 
-**言わないこと**
+**What not to say**
 
-- 「アバターが喜びます」「寂しがっています」「あなたのアバターのために」
-- 「あったら使いますか」「いいと思いませんか」
-- 「ほかの方は払うと言っていました」
+- "The avatar will be happy", "It is lonely", "For your avatar's sake"
+- "Would you use it if it existed?", "Don't you think it's good?"
+- "Other people said they would pay"
 
-**中断する条件:** 相手が動揺した、別れや喪失の話で苦しそうになった、やめたいと言った。質問を止め、記録を続けるかどうかも本人に確認します。引き止めません。参加者の助けになる公的な相談先の一覧を、実施前に最新のもので用意します。
+**When to break off:** the person is shaken, seems to suffer when talking about a separation or loss, or says they want to stop. Stop the questions and ask them whether the record may be kept. Do not hold them back. Before the interviews, prepare an up-to-date list of public support services that may help participants.
 
-## 記録と判定
+## Record and judgment
 
-1人につき次の項目だけを記録します。会話の全文は公開リポジトリに入れません。
+Record only the following per person. Full conversations are not put in the public repository.
 
-| 項目 | 値 |
+| Item | Value |
 |---|---|
-| 群 | 4種類のどれか |
-| H1 | 該当、非該当、不明。該当なら行動の種類、金額の幅、時期 |
-| H2、H3 | 課題AとBの配点 |
-| H4 | 具体的な場面があるか。既存の代替手段 |
-| H5 | 選んだ版と、価格差で変わるか |
-| H11 | 質問12の月額。「要らない」は0円、「答えない」は不明 |
-| 反対意見 | 要約 |
+| Group | One of the 4 kinds |
+| H1 | Qualifies, does not qualify, or unknown. If it qualifies, the kind of behavior, the range of the amount, and when |
+| H2, H3 | Points given in Tasks A and B |
+| H4 | Whether there is a concrete situation. Existing substitutes |
+| H5 | The version chosen, and whether a price difference changes it |
+| H11 | Monthly amount from question 12. "Don't want it" is 0 yen; "no answer" is unknown |
+| Objections | Summary |
 
-- 2人が別々に分類し、食い違いは理由とともに残します。1人しかいない場合は、その限界を結果に書きます。
-- 「不明」は該当に数えません。
-- 質問の手直しは最初の2人の後に1回だけ行います。手直しした場合、その2人は判定に含めず、代わりの2人を加えます。
-- 15人が終わるまで、途中の集計で結論を出しません。
+- Two people classify separately, and disagreements are kept with the reasons. If there is only one person, that limitation is stated in the results.
+- "Unknown" is not counted as qualifying.
+- Questions are revised once only, after the first 2 people. If they are revised, those 2 are left out of the judgment and 2 others are added.
+- No conclusion is drawn from interim counts until all 15 are done.
 
-AIに参加者役をさせて、この調査の代わりにすることはしません。個人の回答をほとんど再現できないためです（[市場調査](M0_MARKET_RESEARCH.md)の[23]）。質問の読みにくさを探す下読みには使えます。
+We do not have an AI play the participants in place of this study, because it can hardly reproduce individual answers ([23] in the [market research](M0_MARKET_RESEARCH.md)). It can be used for a read-through that looks for questions that are hard to read.

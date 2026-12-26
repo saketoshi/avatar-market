@@ -1,48 +1,48 @@
-# 仮説と、間違いだと判断する条件
+# Hypotheses and the conditions under which we call them wrong
 
-v0.1（案）。[市場調査](M0_MARKET_RESEARCH.md)に基づきます。**しきい値はすべて提案で、データを取る前に合意して固定します。** 結果を見てから変えた場合は、変更前の値での判定も併記します。
+v0.1 (draft). Based on the [market research](M0_MARKET_RESEARCH.md). **Every threshold is a proposal, to be agreed and frozen before any data is collected.** If one is changed after seeing results, the verdict under the original value is reported as well.
 
-「需要なし」「違いなし」も有効な結果です。
+"No demand" and "no difference" are valid results.
 
-## 人の価値
+## Value to people
 
-| | 仮説 | 確かめ方 | 間違いだと判断する条件 |
+| | Hypothesis | How we check | We call it wrong if |
 |---|---|---|---|
-| **H1** | 大切なアバターを持つ人の一部は、すでに利用料以外のお金か手間をアバターのために使っている | インタビュー15人。意向ではなく過去の行動を聞く | 該当する人が15人中2人以下 |
-| **H2** | 持ち主は、報告を受け取らなくても、アバターが体験すること自体に価値を感じる | 同じ体験について「報告なし」「事実の短い報告」「物語としての報告」に模擬ポイントを配ってもらう | 「報告なし」に1ポイント以上配る人が15人中2人以下 |
-| **H3** | 実際に体験した結果の報告は、体験せずに作った話より価値がある | 作り方を明かしたうえで、両方に模擬ポイントを配ってもらう | 実体験に多く配った人が、作り話に多く配った人を上回らない |
-| **H4** | 既存のゲーム、衣装、会話アプリでは満たせない要望がある | 代わりに使っているものと、不満を聞く | 具体的な未充足の場面を挙げる人が15人中2人以下 |
-| **H5** | 体験の記録を持ち運べることは、利用の判断に影響する | 持ち運べる版と持ち運べない版を比べてもらう | 選択が変わる人が15人中2人以下 |
+| **H1** | Some people with an avatar they care about already spend money beyond usage fees, or effort, on that avatar | 15 interviews. Ask about past behavior, not intentions | 2 or fewer of 15 people qualify |
+| **H2** | Owners value the avatar having an experience in itself, even if they receive no report | For the same experience, have them allocate mock points among "no report", "short factual report" and "report as a story" | 2 or fewer of 15 people give 1 point or more to "no report" |
+| **H3** | A report of an experience that really took place is worth more than a story made up without the experience | Disclose how each was made, then have them allocate mock points to both | People who give more to the real experience do not outnumber those who give more to the made-up story |
+| **H4** | There are wants that existing games, outfits and chat apps do not satisfy | Ask what they use instead and what frustrates them | 2 or fewer of 15 people name a concrete unmet situation |
+| **H5** | Being able to carry the record of experiences elsewhere affects the decision to use a service | Have them compare a portable and a non-portable version | 2 or fewer of 15 people change their choice |
 
-「15人中2人以下」とした理由: 該当者の本当の割合が40%なら、誤って打ち切る確率は約3%です。割合が5%しかない場合に、誤って先へ進む確率は約4%です。割合が30%なら約13%の確率で見逃します。15人では**市場規模も割合も推定できません。** 進むか止まるかの判定だけに使います。参加者に偏りがあれば、この確率も成り立ちません。
+Why "2 or fewer of 15": if the true share of qualifying people is 40%, the probability of wrongly stopping is about 3%. If the share is only 5%, the probability of wrongly going ahead is about 4%. If the share is 30%, we miss it with a probability of about 13%. With 15 people, **neither market size nor shares can be estimated.** The rule is used only to decide whether to go on or stop. If the participants are a biased sample, these probabilities do not hold either.
 
-## AIの行動
+## AI behavior
 
-| | 仮説 | 確かめ方 | 間違いだと判断する条件 |
+| | Hypothesis | How we check | We call it wrong if |
 |---|---|---|---|
-| **H6** | 選択の記録だけから、どのアバターかを偶然以上に当てられる | 8種類のアバター。偶然なら12.5% | Genome条件の正答率が、並べ替え検定で偶然と区別できない（片側5%） |
-| **H7** | Genomeの計算は、固定の性格文や、同じ情報を文章で渡す方法より個体差を安定して示す | H6の正答率を、条件B、Tのそれぞれと比べる | どちらかとの差が15ポイント未満。この場合は**文章で渡す単純な方法を採用する** |
-| **H8** | 選択は事前に登録した性格との対応に沿う | 性格と商品の対応表を、選択を見ていない人が先に作る | 一致率が、アバターと対応表を入れ替えた場合を上回らない |
-| **H9** | 再利用は体験の中身によって変わる | 良い結果と悪い結果を無作為に割り当てる | 両者の再利用率の差の95%区間が0を含む |
-| **H10** | 個体差は、並び順、言い換え、モデルが変わっても残る | 並び順と説明文を変え、2種類以上のモデルで繰り返す | どれか1つの変更で、H6が成り立たなくなる |
+| **H6** | The choice record alone identifies which avatar it is better than chance | 8 kinds of avatar. Chance is 12.5% | Accuracy in the Genome condition cannot be told from chance by a permutation test (one-sided 5%) |
+| **H7** | Genome's computation shows individual differences more stably than a fixed personality text, or than passing the same information as text | Compare H6 accuracy with each of conditions B and T | The difference from either one is under 15 points. In that case **we adopt the simple method of passing text** |
+| **H8** | Choices follow a mapping to personality registered in advance | Someone who has not seen the choices first makes the table mapping personality to items | The agreement rate does not exceed that obtained when avatars and mapping tables are swapped |
+| **H9** | Reuse changes with the content of the experience | Randomly assign good and bad outcomes | The 95% interval of the difference in reuse rate between the two includes 0 |
+| **H10** | Individual differences survive changes in order, wording and model | Vary order and descriptions, and repeat with 2 or more models | Any single change makes H6 fail |
 
-**H7は否定される可能性が十分あります。** 性格の計算部品を足した先行研究では、性格を指示文で与えた場合と、64組中62組で中心の行動が同じでした（[arXiv 2611.37352](https://arxiv.org/abs/2611.37352)、プレプリント、要旨のみ確認）。性格で需要が分かれることを、事業の前提には置きません。
+**H7 may well be refuted.** In prior work that added a personality computation component, the central behavior was the same as with personality given in the instructions in 62 of 64 pairs ([arXiv 2611.37352](https://arxiv.org/abs/2611.37352), preprint, abstract only checked). We do not make "demand divides by personality" a premise of the business.
 
-H6が成り立っても、好みや楽しさを「感じている」証拠にはなりません。性格文を読んで一貫した行動を出した、という意味に限ります。
+Even if H6 holds, it is not evidence that the avatar "feels" preference or enjoyment. It means only that the model read a personality text and produced consistent behavior.
 
-## 事業
+## Business
 
-| | 仮説 | 確かめ方 | 間違いだと判断する条件 |
+| | Hypothesis | How we check | We call it wrong if |
 |---|---|---|---|
-| **H11** | アバターの体験を提供する費用は、控えめに見た人の支払意思額より十分小さい | インタビューの質問12と同じ内容、同じ回数で、1か月の費用（M1の実測から計算）と値引きした月額を比べる | 1か月の費用が、値引き後の月額の中央値の3分の1を超える。中央値が0円の場合も含む |
-| **H12** | 目新しさがなくなっても人は使い続ける | M2以降、4週間以上の無料の試用 | 4週目に、催促なしで使う人が開始時の20%未満 |
+| **H11** | The cost of providing avatar experiences is well below people's willingness to pay, conservatively estimated | For the same content and frequency as interview question 12, compare the monthly cost (computed from M1 measurements) with the discounted monthly amount | The monthly cost exceeds one third of the median discounted monthly amount. This includes a median of 0 yen |
+| **H12** | People keep using it after the novelty wears off | From M2 on, a free trial of 4 weeks or more | In week 4, fewer than 20% of the starting users use it without being prompted |
 
-H11の値引き: 表明された支払意思額は実際より平均約21%高く、こだわりの品では28〜40%高いというメタ分析があります（[Schmidt & Bijmolt](https://link.springer.com/article/10.1007/s11747-019-00666-6)、77研究）。未知の種類の商品なので、最も厳しい40%を使い、表明額を1.4で割ります。それでも表明額は需要の証明にはなりません。
+Discount in H11: a meta-analysis finds that stated willingness to pay is on average about 21% higher than actual, and 28-40% higher for specialty goods ([Schmidt & Bijmolt](https://link.springer.com/article/10.1007/s11747-019-00666-6), 77 studies). Because this is an unfamiliar kind of product, we use the strictest figure, 40%, and divide the stated amount by 1.4. Even so, a stated amount is not proof of demand.
 
-## 全体の判定
+## Overall decision
 
-- **H2が否定された場合:** 「アバターが消費する市場」という前提を取り下げ、人向けの物語やゲームとして検討し直します。
-- **H1とH4がともに否定された場合:** 需要なしとして終了します。M2へは進みません。
-- **H6が否定された場合:** AIごとに選ばせる意味がありません。持ち主が選ぶ方式と比べ直します。
-- **H7だけが否定された場合:** Genomeの計算への依存をやめ、文章で渡す方法で続けます。
-- **実際のお金を扱う検討（M3）:** H1、H2、H4、H6、H11が残り、独立した確認が済むまで始めません。
+- **If H2 is refuted:** we withdraw the premise of "a market that avatars consume" and reconsider the project as stories or games for people.
+- **If H1 and H4 are both refuted:** we conclude there is no demand and stop. We do not go on to M2.
+- **If H6 is refuted:** there is no point in letting each AI choose. We go back and compare with having the owner choose.
+- **If only H7 is refuted:** we stop depending on Genome's computation and continue by passing text.
+- **Considering real money (M3):** does not start until H1, H2, H4, H6 and H11 have survived and an independent check is complete.

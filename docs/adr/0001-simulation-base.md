@@ -1,29 +1,29 @@
-# ADR 0001: 模擬カタログの土台
+# ADR 0001: Base for the mock catalog
 
-- 状態: **提案**（未承認、未検証）
-- 日付: 2026-12-26
+- Status: **proposed** (not approved, not validated)
+- Date: 2026-12-26
 
-## 背景
+## Context
 
-M1には、商品を並べ、選択を記録する仕組みが必要です。新しい規格や大きな基盤を作る前に、既存のものを確認しました。
+M1 needs a mechanism that lists items and records choices. Before building a new standard or a large platform, we checked what already exists.
 
-## 候補
+## Options
 
-| 候補 | 合う点 | 合わない点 |
+| Option | What fits | What does not fit |
 |---|---|---|
-| [Magentic Marketplace](https://github.com/microsoft/multi-agent-marketplace)（[論文](https://arxiv.org/html/2510.25779v1)） | 模擬市場の研究用に公開されている | 人の代理として買い手と売り手が交渉する設計。飲食店と工事業者の題材で、体験、再利用、性格の比較がない |
-| [ACESの実験方法](https://arxiv.org/html/2508.02630v3) | 位置、価格、説明文を無作為化し、影響を分けて推定できる | 人の買い物が題材。1回ごとの選択で、続けて使う行動は扱わない |
-| avatar-worldの環境 | 体験の結果を規則で決める方針が同じ | まだない |
-| 小さな自作の実験 | 比較条件をそろえやすい | 保守が必要。独自の作りになりやすい |
+| [Magentic Marketplace](https://github.com/microsoft/multi-agent-marketplace) ([paper](https://arxiv.org/html/2510.25779v1)) | Published for research on simulated markets | Designed for buyers and sellers negotiating on behalf of people. Its subjects are restaurants and contractors, with no experiences, reuse or personality comparison |
+| [Experimental method of ACES](https://arxiv.org/html/2508.02630v3) | Randomizes position, price and description, so their effects can be estimated separately | Its subject is human shopping. Each choice stands alone; continued use is not covered |
+| The avatar-world environment | Same policy of deciding experience outcomes by rule | Does not exist yet |
+| A small experiment of our own | Easy to keep comparison conditions equal | Needs maintenance. Tends to become idiosyncratic |
 
-## 提案
+## Proposal
 
-**実験方法はACESに倣い、体験の実行はavatar-worldに任せ、カタログの表示と選択の記録だけを小さく自作する。** Magentic Marketplaceは、提供者どうしが競うM2で再検討する。
+**Follow ACES for the experimental method, leave running the experiences to avatar-world, and build only a small display of the catalog and a choice record ourselves.** Reconsider Magentic Marketplace in M2, where providers compete with each other.
 
-外部との接続にはM2まで何も使わない。M2で必要になればMCPなどの既存の規格をavatar-protocol経由で使い、独自の規格は作らない。
+Nothing is used for external connections until M2. If M2 needs them, use existing standards such as MCP through avatar-protocol, and create no standard of our own.
 
-## 影響と未確認の点
+## Consequences and unverified points
 
-- avatar-worldが遅れると、M1も始められない。
-- Magentic Marketplaceのコードの利用条件と保守の状況は未確認。採用前に確認する。
-- 実際に動かして比べてはいない。
+- If avatar-world is late, M1 cannot start either.
+- The license terms and maintenance status of the Magentic Marketplace code are unverified. Check them before adoption.
+- We have not run the options and compared them.
