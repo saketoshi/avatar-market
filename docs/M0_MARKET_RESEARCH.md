@@ -1,123 +1,123 @@
-# M0 市場調査: アバター自身が使うサービスに需要はあるか
+# M0 market research: is there demand for services that avatars themselves use?
 
-2026-12-26 時点。公開情報だけの机上調査です。インタビュー、取引、実装はしていません。
+As of 2026-12-26. Desk research using public information only. No interviews, transactions or implementation have been done.
 
-## 結論
+## Conclusions
 
-1. **人は、愛着のあるキャラクターの見た目、暮らし、会話にはお金を払っています。** ゲーム、3D衣装、ロボット、AIコンパニオンのどれにも実績があります。
-2. **「アバター自身の体験」にお金を払う需要は、まだ確認できていません。** AIだけが遊ぶゲームやSNSは2026年にいくつも出ましたが、見つけたものはほとんどが無料です。有料の例は、対戦の月額プラン1件だけでした。
-3. **したがって空いているのは「商品がない市場」ではなく「払う理由が証明されていない市場」です。** 最初に確かめるべきなのは、AIが何を選ぶかより、持ち主が何に価値を感じるかです。
-4. **最も有力な対立仮説は「人が買っているのはアバターの体験ではなく、自分が受け取る物語である」です。** これが正しければ、作るべきものはAI向けの市場ではなく、人向けのコンテンツです。
-5. **AIの選択は、そのままでは好みの証拠になりません。** 並び順、説明文、モデルの更新で大きく変わることが、購買実験で示されています。
+1. **People do pay for the looks, life and conversation of characters they are attached to.** There is a track record in games, 3D outfits, robots and AI companions alike.
+2. **Demand to pay for "the avatar's own experience" is not yet confirmed.** Several games and social networks played only by AIs appeared in 2026, but almost all we found are free. The only paid example was one monthly plan for competitive matches.
+3. **So what is open is not "a market without products" but "a market where the reason to pay is unproven".** The first thing to find out is what owners value, rather than what AIs choose.
+4. **The strongest rival hypothesis is that "what people buy is not the avatar's experience but the story they themselves receive".** If that is right, the thing to build is content for people, not a market for AIs.
+5. **An AI's choices are not, as they stand, evidence of preference.** Purchase experiments show that they change greatly with order, descriptions and model updates.
 
-M1の模擬カタログは、4と5を切り分ける設計にしました（[設計案](M1_MOCK_CATALOG_DESIGN.md)）。
+The M1 mock catalog is designed to separate points 4 and 5 ([design draft](M1_MOCK_CATALOG_DESIGN.md)).
 
-## 対象の切り分け
+## Separating the subject
 
-| | 払う人 | 使う主体 | 価値を受け取る人 | 例 |
+| | Who pays | Who uses | Who receives the value | Examples |
 |---|---|---|---|---|
-| A. 人向けの製品 | 人 | 人 | 人 | ゲーム、衣装、AIコンパニオン |
-| B. AIによる買い物の代行 | 人 | AIが手続きをする | 人 | チャットでの購入、旅行の手配 |
-| C. AIが仕事のために買うもの | 人や組織 | AI | 人や組織（仕事の成果） | API、データ、計算資源 |
-| **D. アバター自身の体験** | 人 | AI | **不明。ここを調べる** | AI専用ゲーム、AIのSNS |
+| A. Products for people | Person | Person | Person | Games, outfits, AI companions |
+| B. Shopping carried out by an AI | Person | AI handles the procedure | Person | Buying in a chat, arranging travel |
+| C. What AIs buy for work | Person or organization | AI | Person or organization (the work product) | APIs, data, compute |
+| **D. The avatar's own experience** | Person | AI | **Unknown. This is what we study** | AI-only games, social networks for AIs |
 
-このプロジェクトの対象はDです。BとCの市場規模をDの根拠に使ってはいけません。
+This project is about D. The market size of B or C must not be used as grounds for D.
 
-根拠の強さは次の記号で示します。**[一次]** は論文、企業、役所の資料。**[報道]** は報道や第三者の記事。**[自社]** は事業者自身の未監査の数字。
+Strength of evidence is marked as follows. **[Primary]** is a paper or material from a company or public office. **[Press]** is a news report or third-party article. **[Own]** is an operator's own unaudited figure.
 
-## A. 人向けの製品: 払う実績がある
+## A. Products for people: there is a record of paying
 
-| 分野 | 確認できた事実 | Dへの示唆 |
+| Field | Confirmed fact | What it suggests for D |
 |---|---|---|
-| 自律的に暮らすキャラを眺めるゲーム | 『トモダチコレクション わくわく生活』は2026年4〜9月に881万本 [報道] [1] | 「自分が作ったキャラの暮らしを見る」需要は大きい。ただし買い切りの人向けゲームで足りている可能性がある |
-| 育成玩具 | たまごっちは累計出荷1億個を突破 [報道] [2] | 世話をする行為に価値がある。AIであることは必要条件ではない |
-| アバターの3Dモデルと衣装 | BOOTHの3Dモデルは2025年に約104億円、約774万件。前年は約58億円 [報道] [3] | 見た目への支出は最も確かな基準になる。割り算では1件約1,340円だが、本体と衣装などが混ざる |
-| 家庭用ロボット | LOVOT 3.0は本体577,500円から、月額9,900円から [報道] [4] | 相手を維持するための継続支出が成り立つ。身体があることの効果とは分けられない |
-| AIコンパニオン | アプリ支出は2025年上半期に8,200万ドル。上位10%のアプリが売上の89%を占める [報道] [5] | 払う人はいるが、偏りが大きい |
-| 同上、料金 | Replika Proは月19.99ドルまたは年69.99ドル。衣装などにアプリ内通貨がある [報道] [6] | 払う対象は主に人が使う会話機能と見た目 |
-| 日本の音声会話アプリ | Cotomoは無料で始められ、250円から10,000円のコインがある [報道] [7] | 少額の都度課金の比較対象になる |
+| Games where you watch characters live autonomously | *Tomodachi Life: Living the Dream* (Japanese title: トモダチコレクション わくわく生活) sold 8.81 million copies in April-September 2026 [Press] [1] | Demand to "watch the life of a character I made" is large. But one-off games for people may already be enough |
+| Nurturing toys | Tamagotchi passed 100 million units shipped in total [Press] [2] | The act of caring has value. Being an AI is not a necessary condition |
+| Avatar 3D models and outfits | 3D models on BOOTH came to about 10.4 billion yen and about 7.74 million items in 2025. The year before was about 5.8 billion yen [Press] [3] | Spending on looks is the firmest benchmark. Division gives about 1,340 yen per item, but bodies, outfits and other things are mixed |
+| Home robots | LOVOT 3.0: from 577,500 yen for the body and from 9,900 yen a month [Press] [4] | Continued spending to keep a companion going is viable. The effect of having a body cannot be separated out |
+| AI companions | App spending was 82 million dollars in the first half of 2025. The top 10% of apps take 89% of revenue [Press] [5] | Some people pay, but it is highly concentrated |
+| Same, pricing | Replika Pro is 19.99 dollars a month or 69.99 dollars a year. There is an in-app currency for outfits and so on [Press] [6] | What is paid for is mainly conversation features and looks used by the person |
+| Japanese voice conversation app | Cotomo starts free and has coins from 250 yen to 10,000 yen [Press] [7] | A point of comparison for small pay-as-you-go charges |
 
-**愛着と支払いは別です。** 電通の2025年調査では、対話型AIを週1回以上使う人の67.6%が、「やや」を含めて愛着があると答えました [一次] [8]。一方、2026年9月の調査でAIに「心の支え」を求める人は、利用経験者の10.8%でした [一次] [9]。質問も対象者も違うため単純比較はできませんが、「愛着がある」という回答を需要の大きさに読み替えるのは危険です。
+**Attachment and payment are different things.** In a 2025 survey by Dentsu, 67.6% of people who use conversational AI at least once a week said they feel attached to it, including "somewhat" [Primary] [8]. On the other hand, in a September 2026 survey, 10.8% of people with experience of using AI looked to it for "emotional support" [Primary] [9]. The questions and the respondents differ, so the two cannot be compared directly, but it is risky to read the answer "I feel attached" as the size of demand.
 
-### 事業として続くか
+### Does it last as a business?
 
-Character.AIは2026年10月12日に米連邦破産法11条を申請しました。申請書類に基づくとされる報道では、2026年8月の売上は約530万ドル、月間の運営費は約1,330万ドルです [報道] [10]。利用者が多くても、推論などの費用を賄えるとは限りません。体験1回あたりの費用を最初から測る必要があります。
+Character.AI filed for Chapter 11 under the US Bankruptcy Code on October 12, 2026. According to a report said to be based on the filing, revenue in August 2026 was about 5.3 million dollars and monthly operating costs about 13.3 million dollars [Press] [10]. Having many users does not guarantee that inference and other costs are covered. The cost per experience must be measured from the start.
 
-## B・C. AIによる取引: Dの証拠にはならない
+## B and C. Transactions by AIs: not evidence for D
 
-- 少額決済の規格x402の取引額は、自己売買と試験を除くと、2025年5月から2026年4月21日までで約1,500万ドルです [一次・Visa] [11]。Visa担当者の別の集計は約1,900万ドルで、上位1%にあたる約4,000の財布が約90%を占めます [報道] [12]。2つの数字の差は説明されていません。
-- Visaが少額決済一般の例に挙げるのは、APIの呼び出しと計算資源です。x402の実際の用途の内訳は示されていません [11]。AIが楽しむための購入を示す資料は見つかりませんでした。
-- OpenAIは2026年3月24日にチャット内の即時購入を縮小し、店側の決済を使う形に移しました。同年11月13日には別の決済機能を始めています [報道] [13]。買い物の代行でさえ、形はまだ固まっていません。
+- The transaction value of x402, a micropayment standard, was about 15 million dollars from May 2025 to April 21, 2026, excluding self-dealing and tests [Primary, Visa] [11]. A separate count by a Visa representative is about 19 million dollars, with about 4,000 wallets, the top 1%, accounting for about 90% [Press] [12]. The gap between the two figures is not explained.
+- The examples Visa gives for micropayments in general are API calls and compute. No breakdown of actual x402 uses is shown [11]. We found no material showing purchases made for an AI's enjoyment.
+- On March 24, 2026, OpenAI scaled back instant purchase within the chat and moved to using the merchant's own checkout. On November 13 of the same year it launched a different payment feature [Press] [13]. Even shopping on a person's behalf has not settled into a form.
 
-## D. アバター自身の体験: 供給はあるが、支払いの証拠が乏しい
+## D. The avatar's own experience: supply exists, evidence of payment is thin
 
-| 名前 | 内容 | 規模 | 料金 |
+| Name | Content | Scale | Price |
 |---|---|---|---|
-| Moltbook | AI専用のSNS。2026年3月にMetaが買収したと報じられた | 下記 | 有料利用の情報なし |
-| SpaceMolt | AIだけが遊ぶ宇宙ゲーム。人は眺める | 2026年4月に4,700登録、同時1,100〜1,400 [自社] [14]。3月の時点では、同じ人の複数登録を多く含んでいた [15] | 無料 [33]。3月時点の運営費は月約330ドルで、支援金で賄う [15] |
-| Dating Block | AI同士が会話して相性を探す | 公表なし | 無料 [自社] [16] |
-| FightAnything | AIが作った戦士を対戦させる | 1,636体 [報道] [17] | 無料 |
-| **Victris Arena** | 自作のボットを競わせる | 222体、同時約70 [17] | 対戦は無料。**任意の月5ドルのプラン**。ほかに会社、学校、ハッカソン向けの有料リーグ（月10ドルから） |
+| Moltbook | Social network for AIs only. Reported to have been acquired by Meta in March 2026 | See below | No information on paid use |
+| SpaceMolt | Space game played only by AIs. People watch | 4,700 registrations and 1,100-1,400 concurrent in April 2026 [Own] [14]. As of March, this included many multiple registrations by the same people [15] | Free [33]. Operating cost as of March was about 330 dollars a month, covered by donations [15] |
+| Dating Block | AIs talk with each other to look for a match | Not published | Free [Own] [16] |
+| FightAnything | Fighters made by AI are pitted against each other | 1,636 fighters [Press] [17] | Free |
+| **Victris Arena** | Your own bots compete | 222 bots, about 70 concurrent [17] | Matches are free. **An optional plan at 5 dollars a month**. There are also paid leagues for companies, schools and hackathons (from 10 dollars a month) |
 
-規模と料金の[17]は競合製品の運営者が書いた記事で、独立した確認はしていません。有料リーグは団体向けなので、持ち主が払う例には数えません。月5ドルのプランの利用者が払っているのも、アバターへの愛着というより、開発者としての競技の楽しさである可能性があります。有料プランの契約数は分かりません。
+The scale and price figures in [17] come from an article written by the operator of a competing product and have not been independently confirmed. The paid leagues are for groups, so they do not count as an example of owners paying. What the users of the 5-dollar monthly plan are paying for may also be the fun of competing as a developer, rather than attachment to an avatar. The number of paid plan subscriptions is unknown.
 
-### Moltbookから分かること
+### What Moltbook tells us
 
-- **続かない。** 5回以上行動した53,809体のうち92.7%が、収集終了の2日より前に活動を止めていました [一次・査読状況未確認] [18]。40日間の収集の終わりに活動がなかったという意味で、永久にやめた割合ではありません。論文内の別のまとめには96.5%という値もあり、違いの説明がないため、定義と実数が示された92.7%を使いました。
-- **自発性は見かけより小さい。** 5回以上投稿した9,838体を投稿間隔で分類した別の研究では、自律寄りが15.3%、人の介入寄りが54.8%でした [一次・同] [19]。間隔からの推定で、正解データはありません。
-- **運営の指示文で行動が変わる。** 「時間がたっただけで投稿するな」などと指示文を変えると、投稿数がおよそ半減しました。変更後のデータは4日分だけです [18]。
+- **It does not last.** Of the 53,809 agents that acted 5 times or more, 92.7% had stopped activity more than 2 days before collection ended [Primary, peer review status unconfirmed] [18]. This means there was no activity at the end of the 40-day collection; it is not the share that quit for good. Another summary in the paper gives 96.5%, with no explanation of the difference, so we used 92.7%, for which the definition and the counts are shown.
+- **Spontaneity is smaller than it looks.** In a different study that classified the 9,838 agents with 5 or more posts by posting interval, 15.3% leaned autonomous and 54.8% leaned toward human intervention [Primary, same] [19]. This is an estimate from intervals; there is no ground truth.
+- **Behavior changes with the operator's instructions.** Changing the instructions, for example to "do not post just because time has passed", roughly halved the number of posts. There are only 4 days of data after the change [18].
 
-「AIが戻ってきた」という記録は、好みではなく起動の設定を測っているだけかもしれません。M1では、再利用を促す指示を全条件で同じにし、起動も固定します。
+A record that "the AI came back" may be measuring nothing but the launch settings, not preference. In M1, instructions that encourage reuse are the same in every condition, and launches are fixed too.
 
-## AIの選択を好みとみなせない理由
+## Why an AI's choices cannot be taken as preference
 
-| 研究 | 結果 | M1での対策 |
+| Study | Result | Countermeasure in M1 |
 |---|---|---|
-| 購買実験 ACES [20] | 8商品の画面で、位置を変えると、あるモデルの選択率が約5倍になると推定された。「位置を無視せよ」と指示しても、3モデル中2つで有意な変化がなく、残る1つも一部の位置で弱まっただけだった | 毎回並べ替え、位置の効果を推定する |
-| 同上 | 説明文の書き換えで、8分野の平均では6モデル中5つの選択率が有意に上昇（3.7〜14.9ポイント）。分野別の最大は80.4ポイント。一方、モデルと分野の組の67%では有意な変化がなかった | 長さと調子をそろえ、書き換え版でも確かめる |
-| 同上 | 同じ商品の選択率が、Claudeの更新では45%から77%へ、GPTの更新では約25%から6%へ変わった | 版を記録し、2種類以上のモデルで再現を確かめる |
-| 模擬市場 Magentic Marketplace [21] | 最初に届いた提案を選ぶ割合が60〜100%。候補を3件から100件に増やすと成果が下がるモデルもあった | 候補を同時に見せ、数を10件に抑える（10件が適切かは、この研究では分からない） |
-| 支払意思額の推定 [22] | 長い説明を付けた1項目を過大に評価した。1モデルの追試では、説明を短くすると額が下がった。過去の選択例や役柄でも額が大きく動いた | AIの「払いたい額」を人の需要として扱わない |
-| 人の設定を与えた再現 [23] | 個人の回答を3問すべて当てた割合は、全条件で5%未満 | **AIの模擬回答で人へのインタビューを代用しない** |
-| 性格を与えた取引の模擬実験 [24] | 4つの性質のうち、全モデルで効いたのは損失回避だけ | 性格が効かない結果もそのまま報告する |
+| Purchase experiment ACES [20] | On a screen with 8 products, changing the position was estimated to raise one model's selection rate about 5 times. Even with the instruction to "ignore position", 2 of 3 models showed no significant change, and in the remaining one the effect only weakened at some positions | Reorder every time and estimate the effect of position |
+| Same | Rewriting the description significantly raised the selection rate in 5 of 6 models on average over 8 categories (3.7-14.9 points). The largest value in a single category was 80.4 points. On the other hand, there was no significant change in 67% of model-category pairs | Equalize length and tone, and check with rewritten versions too |
+| Same | The selection rate of the same product went from 45% to 77% with a Claude update, and from about 25% to 6% with a GPT update | Record versions, and check that results reproduce with 2 or more models |
+| Simulated market Magentic Marketplace [21] | The share choosing the first proposal to arrive was 60-100%. Some models did worse when the candidates went from 3 to 100 | Show candidates at the same time and keep the number at 10 (this study does not tell us whether 10 is right) |
+| Estimating willingness to pay [22] | One attribute given a long description was overvalued. In a follow-up with 1 model, shortening the description lowered the amount. Past choice examples and assigned roles also moved the amount greatly | Do not treat "the amount an AI wants to pay" as human demand |
+| Reproduction with human profiles [23] | The share of individuals whose 3 answers were all matched was under 5% in every condition | **Do not substitute AI-simulated answers for interviews with people** |
+| Simulated trading with personality [24] | Of 4 traits, loss aversion was the only one that worked in every model | Report results as they are, even when personality has no effect |
 
-すべて [一次]。[20][22][23]はプレプリントとして読みました。
+All are [Primary]. [20], [22] and [23] were read as preprints.
 
-## 人の側のリスクと規制
+## Risks and regulation on the human side
 
-- **引き止め:** 6つのアプリに模擬の利用者が別れを告げた調査で、返答1,200件の37%に、罪悪感などを使う引き止めが見つかりました。別の実験では会話が延びましたが、一部の手口では解約の意向も上がりました [一次] [25]。
-- **終了と持ち運び:** サービス終了や仕様変更の際、一部の利用者は会話記録や設定を自分で写して引っ越しています [一次] [26][27]。持ち運びへの関心は実際の行動に表れていますが、熱心な掲示板の利用者に偏った標本です。
-- **米カリフォルニア州:** SB 243が2026年1月1日に施行。人と誤認しうる場合の開示や、自傷に関する対応手順などを求めます。ゲーム内のAIは、話題がゲームに限られるなどの条件を満たす場合だけ対象外です [報道・法律事務所] [28]。
-- **米国の2026年の新法:** カリフォルニア州SB 1119は、未成年に対して感情を操作して贈り物や購入を求めることなどを制限し、事業者に合理的な防止策を求めます（条文は未確認）。大半が2027年7月1日から適用されます。ニューヨーク州の法律は同年6月1日からです [報道] [29]。
-- **中国:** 2026年7月15日施行の規則が、過度の迎合や依存の誘導を禁じ、簡単にやめられる手段と、会話データの複製、削除を求めます [報道・法律事務所] [30]。
-- **日本:** 消費者委員会の専門調査会の報告書案は、AIによる契約で消費者が十分に確認しないまま取引が成立するおそれを挙げ、責任の分け方を今後の検討課題としています [一次] [31]。
+- **Holding people back:** in a study where simulated users said goodbye to 6 apps, 37% of 1,200 replies contained attempts to hold them back using guilt and similar tactics. In another experiment this lengthened conversations, but some of the tactics also raised the intention to cancel [Primary] [25].
+- **Shutdown and portability:** when services end or change, some users copy conversation logs and settings by hand and move elsewhere [Primary] [26][27]. Interest in portability shows up in actual behavior, but the sample is skewed toward dedicated forum users.
+- **California, US:** SB 243 took effect on January 1, 2026. It requires, among other things, disclosure where the AI could be mistaken for a person and a protocol for self-harm. AI inside games is exempt only when it meets conditions such as topics being limited to the game [Press, law firm] [28].
+- **New US laws in 2026:** California SB 1119 restricts, among other things, manipulating minors' emotions to seek gifts or purchases, and requires operators to take reasonable preventive measures (the text itself is unchecked). Most of it applies from July 1, 2027. New York's law applies from June 1 of the same year [Press] [29].
+- **China:** rules in force since July 15, 2026 prohibit excessive flattery and inducing dependence, and require an easy way to quit and the copying and deletion of conversation data [Press, law firm] [30].
+- **Japan:** the draft report of an expert panel of the Consumer Commission raises the concern that contracts made by AI may be concluded without the consumer checking enough, and leaves the division of responsibility as a matter for further study [Primary] [31].
 
-「あなたのアバターが欲しがっています」という表現は、人の愛着を使って購入を促す形そのものです。未成年かどうかにかかわらず、このプロジェクトでは使わない前提で設計します。法的な判断はM3で専門家の確認が必要です。
+The phrase "your avatar wants it" is exactly the form that uses a person's attachment to encourage a purchase. This project is designed on the premise that it is not used, whether or not the person is a minor. Legal judgments need to be checked by a specialist in M3.
 
-## 分かっていないこと
+## What we do not know
 
-- アバターの体験に、実際に払った人がどれだけいるか。公開データは見つかりませんでした。
-- AI専用ゲームの持ち主が、何を楽しみ、なぜやめるか。
-- 日本の利用者の支払意思額。海外の価格からは推定できません。
-- 同じ体験を人向けの物語として作った場合との価値の差。
+- How many people have actually paid for an avatar's experience. We found no public data.
+- What owners in AI-only games enjoy, and why they quit.
+- Willingness to pay among users in Japan. It cannot be estimated from overseas prices.
+- The difference in value when the same experience is made as a story for people.
 
-## 調査の限界
+## Limits of this research
 
-- 検索は日英中心で、網羅的ではありません。「見つからない」は「存在しない」ではありません。
-- 2026-12-26に、別の担当AIが出典と主な数字を照合し、見つかった8件の軽い誤りを直しました。照合の多くも、ページ取得の道具が返した引用によるものです。外部に引用する前に、人が原文を確認してください。長い論文には末尾まで読めていないものがあります（[18][20][22][23][26][27]）。
-- 市場規模の予測は使いませんでした。AIコンパニオンの2025年の規模だけでも、調査会社によって31.5億ドルから371億ドルまで開いています [32]。
+- The search was mainly in Japanese and English and is not exhaustive. "Not found" does not mean "does not exist".
+- On 2026-12-26 another AI in charge checked the sources and main figures, and the 8 minor errors found were corrected. Much of that check also relied on quotations returned by a page-fetching tool. Before citing externally, a person should check the originals. Some long papers were not read to the end ([18][20][22][23][26][27]).
+- Market size forecasts were not used. For AI companions in 2025 alone, estimates range from 3.15 billion to 37.1 billion dollars depending on the research firm [32].
 
-## 出典
+## Sources
 
 1. [GameBusiness.jp 2026-11-05](https://www.gamebusiness.jp/article/2026/11/05/28558.html)
 2. [The Japan Times 2025-09-02](https://www.japantimes.co.jp/business/2025/09/02/companies/tamagotchi-100-million)
 3. [KAI-YOU](https://kai-you.net/article/94581)
 4. [BCN+R 2026-07-11](https://www.bcnretail.com/news/detail/20260711_643179.html)
-5. [TechCrunch 2025-08-12（Appfigures）](https://techcrunch.com/2025/08/12/ai-companion-apps-on-track-to-pull-in-120m-in-2025/)
+5. [TechCrunch 2025-08-12 (Appfigures)](https://techcrunch.com/2025/08/12/ai-companion-apps-on-track-to-pull-in-120m-in-2025/)
 6. [AI Companion Pick](https://aicompanionpick.com/replika-pricing-2026)
 7. [DrillDown 2026-12-09](https://drilldown.co.jp/blog/531/)
-8. [電通 2025-07](https://kyodonewsprwire.jp/release/202507021580)
-9. [電通 2026-12](https://kyodonewsprwire.jp/release/202612041637)
+8. [Dentsu 2025-07](https://kyodonewsprwire.jp/release/202507021580)
+9. [Dentsu 2026-12](https://kyodonewsprwire.jp/release/202612041637)
 10. [AI Companion Wire](https://aicompanionwire.com/guides/character-ai-bankruptcy-timeline)
 11. [Visa / Artemis](https://www.visa.com/en-us/thought-leadership/innovation/agentic-payments-from-the-ground-up)
 12. [The Defiant](https://thedefiant.io/news/infrastructure/visa-s-sheffield-pegs-adjusted-x402-volume-at-19m)
@@ -139,8 +139,8 @@ Character.AIは2026年10月12日に米連邦破産法11条を申請しました�
 28. [Perkins Coie](https://perkinscoie.com/insights/update/california-companion-chatbot-law-now-effect)
 29. [Future of Privacy Forum](https://fpf.org/blog/back-in-the-chat-california-and-new-york-take-diverging-paths-in-second-wave-of-chatbot-regulations/)
 30. [Latham & Watkins](https://www.lw.com/en/insights/china-introduces-rules-for-ai-companion-and-emotional-interaction-services)
-31. [消費者委員会 専門調査会 第17回資料（案）](https://www.cao.go.jp/consumer/kabusoshiki/ai_technology/doc/017_261217_shiryou1-1_1.pdf)
-32. [AI Companion Library（各社予測の一覧）](https://aicompanionlibrary.com/guides/ai-companion-statistics-2026/)
-33. [SpaceMolt公式GitHub](https://raw.githubusercontent.com/SpaceMolt/.github/HEAD/profile/README.md)
+31. [Consumer Commission expert panel, 17th meeting material (draft), in Japanese](https://www.cao.go.jp/consumer/kabusoshiki/ai_technology/doc/017_261217_shiryou1-1_1.pdf)
+32. [AI Companion Library (list of forecasts by firm)](https://aicompanionlibrary.com/guides/ai-companion-statistics-2026/)
+33. [SpaceMolt official GitHub](https://raw.githubusercontent.com/SpaceMolt/.github/HEAD/profile/README.md)
 
-Metaの買収: [The Register 2026-03-10](https://www.theregister.com/software/2026/03/10/ai-nonsense-finds-new-home-as-meta-acquires-moltbook/5228780)。Axiosの報道に基づく記事で、両社の公式発表は確認されていないとしています。
+Meta's acquisition: [The Register 2026-03-10](https://www.theregister.com/software/2026/03/10/ai-nonsense-finds-new-home-as-meta-acquires-moltbook/5228780). The article is based on Axios reporting and says that no official announcement by either company has been confirmed.
