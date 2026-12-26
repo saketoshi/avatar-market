@@ -4,6 +4,14 @@ Research into Agent-native services, experiences and economic activity.
 
 **Status: planning / research charter only.** No implementation or validation is claimed.
 
+## 現在の成果（M0、机上調査のみ）
+
+- [市場調査](docs/M0_MARKET_RESEARCH.md)
+- [仮説と、間違いだと判断する条件](docs/HYPOTHESES.md)
+- [インタビューの質問案](docs/INTERVIEW_GUIDE.md)（未実施）
+- [M1 模擬カタログの設計案](docs/M1_MOCK_CATALOG_DESIGN.md)（未実装）
+- [ADR 0001: 模擬カタログの土台](docs/adr/0001-simulation-base.md)（提案）
+
 ## 開発方針
 
 P3 — まず模擬予算と利用者調査で事業仮説を検証する。実取引は対象外。
